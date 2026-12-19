@@ -133,6 +133,10 @@ message HumanApprovalNodeConfigProto {
   // False: the person who requested the run (for an AI agent's run, the person it acts for) cannot approve it.
   // Unset = true.
   optional bool requester_may_approve = 6;
+  // Who hears of the approval and when, the engine's copy of
+  // zqnt.application.v3.HumanApprovalNodeConfig.notifications: same number and type, so a v3 Application
+  // converts by bytes and survives the engine's JSON working copy in Redis (which drops unknown fields).
+  google.protobuf.Struct notifications = 7;
 }
 
 // The AI node's configuration (zqnt-core #164), the engine's copy of zqnt.application.v3.AiNodeConfig:
