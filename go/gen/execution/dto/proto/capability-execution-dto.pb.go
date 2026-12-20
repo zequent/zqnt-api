@@ -922,8 +922,12 @@ type HumanApprovalNodeConfigProto struct {
 	// False: the person who requested the run (for an AI agent's run, the person it acts for) cannot approve it.
 	// Unset = true.
 	RequesterMayApprove *bool `protobuf:"varint,6,opt,name=requester_may_approve,json=requesterMayApprove,proto3,oneof" json:"requester_may_approve,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Who hears of the approval and when, the engine's copy of
+	// zqnt.application.v3.HumanApprovalNodeConfig.notifications: same number and type, so a v3 Application
+	// converts by bytes and survives the engine's JSON working copy in Redis (which drops unknown fields).
+	Notifications *structpb.Struct `protobuf:"bytes,7,opt,name=notifications,proto3" json:"notifications,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *HumanApprovalNodeConfigProto) Reset() {
@@ -996,6 +1000,13 @@ func (x *HumanApprovalNodeConfigProto) GetRequesterMayApprove() bool {
 		return *x.RequesterMayApprove
 	}
 	return false
+}
+
+func (x *HumanApprovalNodeConfigProto) GetNotifications() *structpb.Struct {
+	if x != nil {
+		return x.Notifications
+	}
+	return nil
 }
 
 // The AI node's configuration (zqnt-core #164), the engine's copy of zqnt.application.v3.AiNodeConfig:
@@ -3156,14 +3167,15 @@ const file_capability_execution_dto_proto_rawDesc = "" +
 	"\x06filter\x18\x02 \x01(\v2\x1d.zqnt.ExecutionConditionProtoH\x00R\x06filter\x88\x01\x01\x12,\n" +
 	"\x0ftimeout_seconds\x18\x03 \x01(\x05H\x01R\x0etimeoutSeconds\x88\x01\x01B\t\n" +
 	"\a_filterB\x12\n" +
-	"\x10_timeout_seconds\"\x89\x03\n" +
+	"\x10_timeout_seconds\"\xc8\x03\n" +
 	"\x1cHumanApprovalNodeConfigProto\x12#\n" +
 	"\rapproval_type\x18\x01 \x01(\tR\fapprovalType\x12*\n" +
 	"\x0eapproval_group\x18\x02 \x01(\tH\x00R\rapprovalGroup\x88\x01\x01\x12,\n" +
 	"\x0ftimeout_seconds\x18\x03 \x01(\x05H\x01R\x0etimeoutSeconds\x88\x01\x01\x122\n" +
 	"\x12required_approvals\x18\x04 \x01(\x05H\x02R\x11requiredApprovals\x88\x01\x01\x12%\n" +
 	"\x0eapprover_roles\x18\x05 \x03(\tR\rapproverRoles\x127\n" +
-	"\x15requester_may_approve\x18\x06 \x01(\bH\x03R\x13requesterMayApprove\x88\x01\x01B\x11\n" +
+	"\x15requester_may_approve\x18\x06 \x01(\bH\x03R\x13requesterMayApprove\x88\x01\x01\x12=\n" +
+	"\rnotifications\x18\a \x01(\v2\x17.google.protobuf.StructR\rnotificationsB\x11\n" +
 	"\x0f_approval_groupB\x12\n" +
 	"\x10_timeout_secondsB\x15\n" +
 	"\x13_required_approvalsB\x18\n" +
@@ -3549,78 +3561,79 @@ var file_capability_execution_dto_proto_depIdxs = []int32{
 	35, // 17: zqnt.GatewayNodeConfigProto.output_mapping:type_name -> google.protobuf.Struct
 	36, // 18: zqnt.WaitNodeConfigProto.until:type_name -> google.protobuf.Timestamp
 	6,  // 19: zqnt.EventWaitNodeConfigProto.filter:type_name -> zqnt.ExecutionConditionProto
-	35, // 20: zqnt.AiNodeConfigProto.output_schema:type_name -> google.protobuf.Struct
-	40, // 21: zqnt.ExecutionNodeProtoDTO.type:type_name -> zqnt.ExecutionNodeTypeProto
-	7,  // 22: zqnt.ExecutionNodeProtoDTO.command:type_name -> zqnt.CommandNodeConfigProto
-	8,  // 23: zqnt.ExecutionNodeProtoDTO.skill:type_name -> zqnt.SkillNodeConfigProto
-	6,  // 24: zqnt.ExecutionNodeProtoDTO.condition:type_name -> zqnt.ExecutionConditionProto
-	9,  // 25: zqnt.ExecutionNodeProtoDTO.gateway:type_name -> zqnt.GatewayNodeConfigProto
-	10, // 26: zqnt.ExecutionNodeProtoDTO.wait:type_name -> zqnt.WaitNodeConfigProto
-	11, // 27: zqnt.ExecutionNodeProtoDTO.event_wait:type_name -> zqnt.EventWaitNodeConfigProto
-	12, // 28: zqnt.ExecutionNodeProtoDTO.human_approval:type_name -> zqnt.HumanApprovalNodeConfigProto
-	13, // 29: zqnt.ExecutionNodeProtoDTO.ai:type_name -> zqnt.AiNodeConfigProto
-	41, // 30: zqnt.ExecutionNodeProtoDTO.failure_strategy:type_name -> zqnt.ExecutionFailureStrategyProto
-	42, // 31: zqnt.ExecutionNodeProtoDTO.retry_policy:type_name -> zqnt.RetryPolicyProtoDTO
-	43, // 32: zqnt.ExecutionEdgeProtoDTO.type:type_name -> zqnt.ExecutionEdgeTypeProto
-	6,  // 33: zqnt.ExecutionEdgeProtoDTO.condition:type_name -> zqnt.ExecutionConditionProto
-	35, // 34: zqnt.GraphNodeLayoutProtoDTO.editor_metadata:type_name -> google.protobuf.Struct
-	16, // 35: zqnt.ExecutionGraphLayoutProtoDTO.nodes:type_name -> zqnt.GraphNodeLayoutProtoDTO
-	14, // 36: zqnt.ExecutionGraphProtoDTO.nodes:type_name -> zqnt.ExecutionNodeProtoDTO
-	15, // 37: zqnt.ExecutionGraphProtoDTO.edges:type_name -> zqnt.ExecutionEdgeProtoDTO
-	17, // 38: zqnt.ExecutionGraphProtoDTO.layout:type_name -> zqnt.ExecutionGraphLayoutProtoDTO
-	18, // 39: zqnt.SkillProtoDTO.graph:type_name -> zqnt.ExecutionGraphProtoDTO
-	35, // 40: zqnt.SkillProtoDTO.input_schema:type_name -> google.protobuf.Struct
-	35, // 41: zqnt.SkillProtoDTO.output_schema:type_name -> google.protobuf.Struct
-	35, // 42: zqnt.SkillProtoDTO.default_config:type_name -> google.protobuf.Struct
-	35, // 43: zqnt.SkillProtoDTO.output_mapping:type_name -> google.protobuf.Struct
-	36, // 44: zqnt.ApplicationChangeProtoDTO.at:type_name -> google.protobuf.Timestamp
-	19, // 45: zqnt.ApplicationProtoDTO.skills:type_name -> zqnt.SkillProtoDTO
-	0,  // 46: zqnt.ApplicationProtoDTO.scopes:type_name -> zqnt.ApplicationScopeProtoDTO
-	35, // 47: zqnt.ApplicationProtoDTO.default_config:type_name -> google.protobuf.Struct
-	36, // 48: zqnt.ApplicationProtoDTO.created_at:type_name -> google.protobuf.Timestamp
-	36, // 49: zqnt.ApplicationProtoDTO.modified_at:type_name -> google.protobuf.Timestamp
-	20, // 50: zqnt.ApplicationProtoDTO.changelog:type_name -> zqnt.ApplicationChangeProtoDTO
-	36, // 51: zqnt.ApplicationPauseProtoDTO.paused_at:type_name -> google.protobuf.Timestamp
-	44, // 52: zqnt.ApplicationEnvironmentPointerProtoDTO.environment:type_name -> zqnt.ApplicationEnvironmentProto
-	36, // 53: zqnt.ApplicationEnvironmentPointerProtoDTO.updated_at:type_name -> google.protobuf.Timestamp
-	45, // 54: zqnt.SimpleExecutionSpecProto.target:type_name -> zqnt.CapabilityTarget
-	35, // 55: zqnt.SimpleExecutionSpecProto.parameters:type_name -> google.protobuf.Struct
-	35, // 56: zqnt.ApplicationExecutionSpecProto.parameters:type_name -> google.protobuf.Struct
-	24, // 57: zqnt.SkillExecutionSpecProto.simple:type_name -> zqnt.SimpleExecutionSpecProto
-	25, // 58: zqnt.SkillExecutionSpecProto.application:type_name -> zqnt.ApplicationExecutionSpecProto
-	41, // 59: zqnt.SkillExecutionOptionsProto.failure_strategy:type_name -> zqnt.ExecutionFailureStrategyProto
-	42, // 60: zqnt.SkillExecutionOptionsProto.retry_policy:type_name -> zqnt.RetryPolicyProtoDTO
-	35, // 61: zqnt.SkillExecutionOptionsProto.config_overrides:type_name -> google.protobuf.Struct
-	45, // 62: zqnt.ExecutionNodeStateProtoDTO.target:type_name -> zqnt.CapabilityTarget
-	35, // 63: zqnt.ExecutionNodeStateProtoDTO.parameters:type_name -> google.protobuf.Struct
-	46, // 64: zqnt.ExecutionNodeStateProtoDTO.status:type_name -> zqnt.ExecutionNodeStatusProto
-	36, // 65: zqnt.ExecutionNodeStateProtoDTO.started_at:type_name -> google.protobuf.Timestamp
-	36, // 66: zqnt.ExecutionNodeStateProtoDTO.completed_at:type_name -> google.protobuf.Timestamp
-	47, // 67: zqnt.ExecutionNodeStateProtoDTO.error:type_name -> zqnt.GlobalErrorMessage
-	35, // 68: zqnt.ExecutionNodeStateProtoDTO.output:type_name -> google.protobuf.Struct
-	26, // 69: zqnt.SkillExecutionProtoDTO.spec:type_name -> zqnt.SkillExecutionSpecProto
-	27, // 70: zqnt.SkillExecutionProtoDTO.options:type_name -> zqnt.SkillExecutionOptionsProto
-	48, // 71: zqnt.SkillExecutionProtoDTO.status:type_name -> zqnt.SkillExecutionStatusProto
-	28, // 72: zqnt.SkillExecutionProtoDTO.node_states:type_name -> zqnt.ExecutionNodeStateProtoDTO
-	36, // 73: zqnt.SkillExecutionProtoDTO.created_at:type_name -> google.protobuf.Timestamp
-	36, // 74: zqnt.SkillExecutionProtoDTO.started_at:type_name -> google.protobuf.Timestamp
-	36, // 75: zqnt.SkillExecutionProtoDTO.completed_at:type_name -> google.protobuf.Timestamp
-	36, // 76: zqnt.SkillExecutionProtoDTO.modified_at:type_name -> google.protobuf.Timestamp
-	47, // 77: zqnt.SkillExecutionProtoDTO.error:type_name -> zqnt.GlobalErrorMessage
-	35, // 78: zqnt.SkillExecutionProtoDTO.output:type_name -> google.protobuf.Struct
-	35, // 79: zqnt.SkillExecutionProtoDTO.resolved_config:type_name -> google.protobuf.Struct
-	18, // 80: zqnt.SkillExecutionProtoDTO.graph_snapshot:type_name -> zqnt.ExecutionGraphProtoDTO
-	49, // 81: zqnt.SkillExecutionEventProto.type:type_name -> zqnt.SkillExecutionEventTypeProto
-	48, // 82: zqnt.SkillExecutionEventProto.execution_status:type_name -> zqnt.SkillExecutionStatusProto
-	46, // 83: zqnt.SkillExecutionEventProto.node_status:type_name -> zqnt.ExecutionNodeStatusProto
-	36, // 84: zqnt.SkillExecutionEventProto.occurred_at:type_name -> google.protobuf.Timestamp
-	47, // 85: zqnt.SkillExecutionEventProto.error:type_name -> zqnt.GlobalErrorMessage
-	35, // 86: zqnt.SkillExecutionEventProto.data:type_name -> google.protobuf.Struct
-	87, // [87:87] is the sub-list for method output_type
-	87, // [87:87] is the sub-list for method input_type
-	87, // [87:87] is the sub-list for extension type_name
-	87, // [87:87] is the sub-list for extension extendee
-	0,  // [0:87] is the sub-list for field type_name
+	35, // 20: zqnt.HumanApprovalNodeConfigProto.notifications:type_name -> google.protobuf.Struct
+	35, // 21: zqnt.AiNodeConfigProto.output_schema:type_name -> google.protobuf.Struct
+	40, // 22: zqnt.ExecutionNodeProtoDTO.type:type_name -> zqnt.ExecutionNodeTypeProto
+	7,  // 23: zqnt.ExecutionNodeProtoDTO.command:type_name -> zqnt.CommandNodeConfigProto
+	8,  // 24: zqnt.ExecutionNodeProtoDTO.skill:type_name -> zqnt.SkillNodeConfigProto
+	6,  // 25: zqnt.ExecutionNodeProtoDTO.condition:type_name -> zqnt.ExecutionConditionProto
+	9,  // 26: zqnt.ExecutionNodeProtoDTO.gateway:type_name -> zqnt.GatewayNodeConfigProto
+	10, // 27: zqnt.ExecutionNodeProtoDTO.wait:type_name -> zqnt.WaitNodeConfigProto
+	11, // 28: zqnt.ExecutionNodeProtoDTO.event_wait:type_name -> zqnt.EventWaitNodeConfigProto
+	12, // 29: zqnt.ExecutionNodeProtoDTO.human_approval:type_name -> zqnt.HumanApprovalNodeConfigProto
+	13, // 30: zqnt.ExecutionNodeProtoDTO.ai:type_name -> zqnt.AiNodeConfigProto
+	41, // 31: zqnt.ExecutionNodeProtoDTO.failure_strategy:type_name -> zqnt.ExecutionFailureStrategyProto
+	42, // 32: zqnt.ExecutionNodeProtoDTO.retry_policy:type_name -> zqnt.RetryPolicyProtoDTO
+	43, // 33: zqnt.ExecutionEdgeProtoDTO.type:type_name -> zqnt.ExecutionEdgeTypeProto
+	6,  // 34: zqnt.ExecutionEdgeProtoDTO.condition:type_name -> zqnt.ExecutionConditionProto
+	35, // 35: zqnt.GraphNodeLayoutProtoDTO.editor_metadata:type_name -> google.protobuf.Struct
+	16, // 36: zqnt.ExecutionGraphLayoutProtoDTO.nodes:type_name -> zqnt.GraphNodeLayoutProtoDTO
+	14, // 37: zqnt.ExecutionGraphProtoDTO.nodes:type_name -> zqnt.ExecutionNodeProtoDTO
+	15, // 38: zqnt.ExecutionGraphProtoDTO.edges:type_name -> zqnt.ExecutionEdgeProtoDTO
+	17, // 39: zqnt.ExecutionGraphProtoDTO.layout:type_name -> zqnt.ExecutionGraphLayoutProtoDTO
+	18, // 40: zqnt.SkillProtoDTO.graph:type_name -> zqnt.ExecutionGraphProtoDTO
+	35, // 41: zqnt.SkillProtoDTO.input_schema:type_name -> google.protobuf.Struct
+	35, // 42: zqnt.SkillProtoDTO.output_schema:type_name -> google.protobuf.Struct
+	35, // 43: zqnt.SkillProtoDTO.default_config:type_name -> google.protobuf.Struct
+	35, // 44: zqnt.SkillProtoDTO.output_mapping:type_name -> google.protobuf.Struct
+	36, // 45: zqnt.ApplicationChangeProtoDTO.at:type_name -> google.protobuf.Timestamp
+	19, // 46: zqnt.ApplicationProtoDTO.skills:type_name -> zqnt.SkillProtoDTO
+	0,  // 47: zqnt.ApplicationProtoDTO.scopes:type_name -> zqnt.ApplicationScopeProtoDTO
+	35, // 48: zqnt.ApplicationProtoDTO.default_config:type_name -> google.protobuf.Struct
+	36, // 49: zqnt.ApplicationProtoDTO.created_at:type_name -> google.protobuf.Timestamp
+	36, // 50: zqnt.ApplicationProtoDTO.modified_at:type_name -> google.protobuf.Timestamp
+	20, // 51: zqnt.ApplicationProtoDTO.changelog:type_name -> zqnt.ApplicationChangeProtoDTO
+	36, // 52: zqnt.ApplicationPauseProtoDTO.paused_at:type_name -> google.protobuf.Timestamp
+	44, // 53: zqnt.ApplicationEnvironmentPointerProtoDTO.environment:type_name -> zqnt.ApplicationEnvironmentProto
+	36, // 54: zqnt.ApplicationEnvironmentPointerProtoDTO.updated_at:type_name -> google.protobuf.Timestamp
+	45, // 55: zqnt.SimpleExecutionSpecProto.target:type_name -> zqnt.CapabilityTarget
+	35, // 56: zqnt.SimpleExecutionSpecProto.parameters:type_name -> google.protobuf.Struct
+	35, // 57: zqnt.ApplicationExecutionSpecProto.parameters:type_name -> google.protobuf.Struct
+	24, // 58: zqnt.SkillExecutionSpecProto.simple:type_name -> zqnt.SimpleExecutionSpecProto
+	25, // 59: zqnt.SkillExecutionSpecProto.application:type_name -> zqnt.ApplicationExecutionSpecProto
+	41, // 60: zqnt.SkillExecutionOptionsProto.failure_strategy:type_name -> zqnt.ExecutionFailureStrategyProto
+	42, // 61: zqnt.SkillExecutionOptionsProto.retry_policy:type_name -> zqnt.RetryPolicyProtoDTO
+	35, // 62: zqnt.SkillExecutionOptionsProto.config_overrides:type_name -> google.protobuf.Struct
+	45, // 63: zqnt.ExecutionNodeStateProtoDTO.target:type_name -> zqnt.CapabilityTarget
+	35, // 64: zqnt.ExecutionNodeStateProtoDTO.parameters:type_name -> google.protobuf.Struct
+	46, // 65: zqnt.ExecutionNodeStateProtoDTO.status:type_name -> zqnt.ExecutionNodeStatusProto
+	36, // 66: zqnt.ExecutionNodeStateProtoDTO.started_at:type_name -> google.protobuf.Timestamp
+	36, // 67: zqnt.ExecutionNodeStateProtoDTO.completed_at:type_name -> google.protobuf.Timestamp
+	47, // 68: zqnt.ExecutionNodeStateProtoDTO.error:type_name -> zqnt.GlobalErrorMessage
+	35, // 69: zqnt.ExecutionNodeStateProtoDTO.output:type_name -> google.protobuf.Struct
+	26, // 70: zqnt.SkillExecutionProtoDTO.spec:type_name -> zqnt.SkillExecutionSpecProto
+	27, // 71: zqnt.SkillExecutionProtoDTO.options:type_name -> zqnt.SkillExecutionOptionsProto
+	48, // 72: zqnt.SkillExecutionProtoDTO.status:type_name -> zqnt.SkillExecutionStatusProto
+	28, // 73: zqnt.SkillExecutionProtoDTO.node_states:type_name -> zqnt.ExecutionNodeStateProtoDTO
+	36, // 74: zqnt.SkillExecutionProtoDTO.created_at:type_name -> google.protobuf.Timestamp
+	36, // 75: zqnt.SkillExecutionProtoDTO.started_at:type_name -> google.protobuf.Timestamp
+	36, // 76: zqnt.SkillExecutionProtoDTO.completed_at:type_name -> google.protobuf.Timestamp
+	36, // 77: zqnt.SkillExecutionProtoDTO.modified_at:type_name -> google.protobuf.Timestamp
+	47, // 78: zqnt.SkillExecutionProtoDTO.error:type_name -> zqnt.GlobalErrorMessage
+	35, // 79: zqnt.SkillExecutionProtoDTO.output:type_name -> google.protobuf.Struct
+	35, // 80: zqnt.SkillExecutionProtoDTO.resolved_config:type_name -> google.protobuf.Struct
+	18, // 81: zqnt.SkillExecutionProtoDTO.graph_snapshot:type_name -> zqnt.ExecutionGraphProtoDTO
+	49, // 82: zqnt.SkillExecutionEventProto.type:type_name -> zqnt.SkillExecutionEventTypeProto
+	48, // 83: zqnt.SkillExecutionEventProto.execution_status:type_name -> zqnt.SkillExecutionStatusProto
+	46, // 84: zqnt.SkillExecutionEventProto.node_status:type_name -> zqnt.ExecutionNodeStatusProto
+	36, // 85: zqnt.SkillExecutionEventProto.occurred_at:type_name -> google.protobuf.Timestamp
+	47, // 86: zqnt.SkillExecutionEventProto.error:type_name -> zqnt.GlobalErrorMessage
+	35, // 87: zqnt.SkillExecutionEventProto.data:type_name -> google.protobuf.Struct
+	88, // [88:88] is the sub-list for method output_type
+	88, // [88:88] is the sub-list for method input_type
+	88, // [88:88] is the sub-list for extension type_name
+	88, // [88:88] is the sub-list for extension extendee
+	0,  // [0:88] is the sub-list for field type_name
 }
 
 func init() { file_capability_execution_dto_proto_init() }
